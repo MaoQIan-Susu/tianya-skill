@@ -1,0 +1,42 @@
+{
+  "name": "@tianya-skill/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:node": "node --import tsx --test src/services/__tests__/*.test.ts",
+    "prisma:generate": "prisma generate --schema ../../prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema ../../prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema ../../prisma/schema.prisma",
+    "prisma:seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@tianya-skill/agent": "workspace:*",
+    "@tianya-skill/automation": "workspace:*",
+    "@tianya-skill/shared": "workspace:*",
+    "@tianya-skill/storage": "workspace:*",
+    "@prisma/client": "^6.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mammoth": "^1.9.1",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "playwright": "^1.52.0",
+    "tsx": "^4.19.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20.17.24",
+    "prisma": "^6.5.0",
+    "typescript": "^5.8.2"
+  }
+}

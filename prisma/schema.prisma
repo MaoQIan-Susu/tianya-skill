@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum TrainingSessionStatus {
+  RECORDING
+  REVIEW
+  PUBLISHED
+}
+
+enum IntakeSessionStatus {
+  OPEN
+  DRAFT_READY
+  CONFIRMED
+}
+
+enum DraftStatus {
+  AWAITING_CONFIRMATION
+  APPROVED
+  REJECTED
+}
+
+enum ExecutionRunStatus {
+  QUEUED
+  RUNNING
+  PAUSED_MANUAL
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AuditActorType {
+  SYSTEM
+  USER
+  EXECUTOR
+  EXTENSION
+}
+
+model TrainingSession {
+  id              String          @id @default(cuid())
+  siteName         String
+  hostname         String
+  matterName       String
+  startUrl         String
+  notes            String?
+  status           TrainingSessionStatus @default(RECORDING)
+  compiledSpecJson Json?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  events           TrainingEvent[]
+  siteSkills       SiteSkill[]
+  auditLogs        AuditLog[]
+}
+
+model TrainingEvent {
+  id                String   @id @default(cuid())
+  trainingSessionId String
+  sequence          Int
+  eventType         String
+  pageUrl           String
+  pageTitle         String?
+  locatorJson       Json?
+  fieldLabel        String?
+  fieldValuePreview String?
+  message           String?
+  screenshotPath    String?
+  metadataJson      Json
+  createdAt         DateTime @default(now())
+
+  trainingSession   TrainingSession @relation(fields: [trainingSessionId], references: [id], onDelete: Cascade)
+}
+
+model SiteSkill {
+  id                String   @id @default(cuid())
+  name              String
+  version           Int      @default(1)
+  trainingSessionId String?
+  specJson          Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  trainingSession   TrainingSession? @relation(fields: [trainingSessionId], references: [id], onDelete: SetNull)
+  intakeSessions    IntakeSession[]
+  drafts            Draft[]
+  auditLogs         AuditLog[]
+}
+
+model IntakeSession {
+  id             String   @id @default(cuid())
+  siteSkillId    String
+  applicantName  String?
+  status         IntakeSessionStatus @default(OPEN)
+  answersJson    Json     @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  siteSkill      SiteSkill @relation(fields: [siteSkillId], references: [id], onDelete: Cascade)
+  uploads        UploadedFile[]
+  drafts         Draft[]
+  auditLogs      AuditLog[]
+}
+
+model UploadedFile {
+  id               String   @id @default(cuid())
+  intakeSessionId  String
+  attachmentKey    String?
+  originalName     String
+  mimeType         String
+  size             Int
+  sha256           String
+  storagePath      String
+  extractedText    String?
+  extractionStatus String   @default("pending")
+  createdAt        DateTime @default(now())
+
+  intakeSession    IntakeSession @relation(fields: [intakeSessionId], references: [id], onDelete: Cascade)
+}
+
+model Draft {
+  id              String   @id @default(cuid())
+  siteSkillId     String
+  intakeSessionId String
+  status          DraftStatus @default(AWAITING_CONFIRMATION)
+  draftJson       Json
+  reviewerNotes   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  siteSkill       SiteSkill @relation(fields: [siteSkillId], references: [id], onDelete: Cascade)
+  intakeSession   IntakeSession @relation(fields: [intakeSessionId], references: [id], onDelete: Cascade)
+  executionRuns   ExecutionRun[]
+  auditLogs       AuditLog[]
+}
+
+model ExecutionRun {
+  id              String   @id @default(cuid())
+  draftId         String
+  status          ExecutionRunStatus @default(QUEUED)
+  currentStepId   String?
+  receiptPath     String?
+  errorMessage    String?
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  draft           Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  logEvents       ExecutionLog[]
+  auditLogs       AuditLog[]
+}
+
+model ExecutionLog {
+  id             String   @id @default(cuid())
+  executionRunId String
+  level          String
+  code           String
+  message        String
+  stepId         String?
+  screenshotPath String?
+  metadataJson   Json
+  createdAt      DateTime @default(now())
+
+  executionRun   ExecutionRun @relation(fields: [executionRunId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id                String   @id @default(cuid())
+  actorType          AuditActorType
+  actorId            String?
+  action             String
+  entityType         String
+  entityId           String
+  payloadJson        Json
+  trainingSessionId  String?
+  siteSkillId        String?
+  intakeSessionId    String?
+  draftId            String?
+  executionRunId     String?
+  createdAt          DateTime @default(now())
+
+  trainingSession    TrainingSession? @relation(fields: [trainingSessionId], references: [id], onDelete: SetNull)
+  siteSkill          SiteSkill? @relation(fields: [siteSkillId], references: [id], onDelete: SetNull)
+  intakeSession      IntakeSession? @relation(fields: [intakeSessionId], references: [id], onDelete: SetNull)
+  draft              Draft? @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  executionRun       ExecutionRun? @relation(fields: [executionRunId], references: [id], onDelete: SetNull)
+}

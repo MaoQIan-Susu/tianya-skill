@@ -1,0 +1,33 @@
+{
+  "name": "tianya-skill",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "setup": "powershell -ExecutionPolicy Bypass -File ./scripts/setup-dev.ps1",
+    "start:dev": "powershell -ExecutionPolicy Bypass -File ./scripts/start-dev.ps1",
+    "start:dev:all": "powershell -ExecutionPolicy Bypass -File ./scripts/start-dev.ps1 -IncludeExtension",
+    "start:local": "powershell -ExecutionPolicy Bypass -File ./scripts/start-dev.ps1 -OpenUrls",
+    "start:local:all": "powershell -ExecutionPolicy Bypass -File ./scripts/start-dev.ps1 -IncludeExtension -OpenUrls",
+    "stop:dev": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-dev.ps1",
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @tianya-skill/web dev",
+    "dev:api": "pnpm --filter @tianya-skill/api dev",
+    "dev:extension": "pnpm --filter @tianya-skill/extension dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @tianya-skill/api prisma:generate",
+    "db:migrate": "pnpm --filter @tianya-skill/api prisma:migrate",
+    "db:push": "pnpm --filter @tianya-skill/api prisma:push",
+    "db:seed": "pnpm --filter @tianya-skill/api prisma:seed"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.24",
+    "prisma": "6.19.3",
+    "typescript": "^5.8.2"
+  }
+}

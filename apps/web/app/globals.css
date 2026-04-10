@@ -1,0 +1,1072 @@
+:root {
+  --bg: #f6efcf;
+  --bg-soft: #fff9e9;
+  --card: rgba(255, 251, 241, 0.88);
+  --card-strong: rgba(255, 252, 245, 0.98);
+  --line: rgba(185, 147, 63, 0.18);
+  --line-strong: rgba(234, 177, 55, 0.36);
+  --text: #2f2414;
+  --muted: #7a6644;
+  --accent: #f0b63f;
+  --accent-strong: #d88d12;
+  --accent-soft: rgba(240, 182, 63, 0.12);
+  --accent-mint: #b8d77b;
+  --accent-blue: #b8d9ff;
+  --warn: #c76a2c;
+  --shadow: 0 24px 60px rgba(140, 103, 29, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: #fffaf0;
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+.tianya-app-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 228, 162, 0.72) 0, transparent 24%),
+    radial-gradient(circle at 88% 10%, rgba(255, 213, 117, 0.5) 0, transparent 18%),
+    radial-gradient(circle at 50% 100%, rgba(255, 244, 214, 0.88) 0, transparent 30%),
+    linear-gradient(180deg, #fffaf0 0%, #fff5dd 44%, #faedc8 100%);
+}
+
+.tianya-app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.52) 0, transparent 28%, transparent 72%, rgba(255, 242, 208, 0.56) 100%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(190, 162, 106, 0.05) 0,
+      rgba(190, 162, 106, 0.05) 1px,
+      transparent 1px,
+      transparent 72px
+    );
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 92%);
+}
+
+.tianya-stage {
+  width: min(1520px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  display: grid;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.brand-poster,
+.rail-card,
+.tianya-app-shell .panel {
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-poster {
+  min-height: 360px;
+  padding: 30px 34px 32px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  background:
+    linear-gradient(140deg, rgba(255, 251, 241, 0.98) 0%, rgba(255, 246, 220, 0.97) 46%, rgba(248, 229, 173, 0.95) 100%);
+}
+
+.brand-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.brand-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.92fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.brand-main,
+.brand-sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+.brand-main {
+  align-content: start;
+  padding-top: 2px;
+}
+
+.brand-sidebar {
+  align-content: stretch;
+}
+
+.poster-ornament {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+.poster-ornament-left {
+  width: 280px;
+  height: 280px;
+  left: -72px;
+  top: -96px;
+  background: radial-gradient(circle, rgba(255, 215, 118, 0.36) 0%, transparent 72%);
+}
+
+.poster-ornament-right {
+  width: 240px;
+  height: 240px;
+  right: -52px;
+  bottom: -90px;
+  background: radial-gradient(circle, rgba(188, 221, 136, 0.3) 0%, transparent 72%);
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 246, 222, 0.92);
+  color: #a56a12;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.brand-mark-word {
+  font-family: "STKaiti", "KaiTi", "Segoe Script", "Georgia", serif;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-style: italic;
+  color: rgba(134, 89, 17, 0.84);
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.46),
+    0 18px 40px rgba(226, 182, 78, 0.16);
+}
+
+.brand-mark-tag {
+  display: inline-flex;
+  width: fit-content;
+  padding-left: 4px;
+  color: rgba(151, 115, 52, 0.9);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.brand-poster h1 {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: #3b2a15;
+}
+
+.brand-lead {
+  margin: 0;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.brand-role-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+  margin-top: 2px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(234, 177, 55, 0.18);
+  background: linear-gradient(180deg, rgba(255, 251, 241, 0.86) 0%, rgba(255, 245, 214, 0.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.brand-role-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.brand-role-copy strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.brand-role-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.whistle-guide-card {
+  display: grid;
+  gap: 14px;
+  margin-top: 2px;
+  padding: 18px 20px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(234, 177, 55, 0.16);
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.92) 0%, rgba(251, 240, 207, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    0 14px 28px rgba(206, 162, 67, 0.08);
+}
+
+.whistle-guide-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.whistle-guide-copy strong {
+  font-size: 22px;
+  line-height: 1.18;
+}
+
+.whistle-guide-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.whistle-guide-art {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px dashed rgba(222, 171, 54, 0.28);
+  background: linear-gradient(135deg, rgba(255, 245, 213, 0.84) 0%, rgba(255, 251, 238, 0.9) 100%);
+}
+
+.whistle-badge {
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(247, 206, 112, 0.98) 0%, rgba(236, 170, 49, 0.98) 100%);
+  color: #3f2a11;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.whistle-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: #7b602f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.whistle-flow i {
+  flex: 0 0 26px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(217, 158, 33, 0.12) 0%, rgba(217, 158, 33, 0.62) 100%);
+  position: relative;
+}
+
+.whistle-flow i::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid rgba(217, 158, 33, 0.62);
+  border-right: 1px solid rgba(217, 158, 33, 0.62);
+  transform: rotate(45deg);
+}
+
+.whistle-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.whistle-paths {
+  display: grid;
+  gap: 10px;
+}
+
+.path-block {
+  display: grid;
+  gap: 6px;
+}
+
+.path-block span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c6d36;
+}
+
+.path-block code {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(221, 185, 105, 0.2);
+  background: rgba(255, 250, 238, 0.94);
+  color: #6f5731;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.brand-chip-row,
+.brand-note,
+.rail-pill-row,
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-chip,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 177, 55, 0.18);
+  background: rgba(255, 250, 238, 0.88);
+  color: #8d6016;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-chip:nth-child(2n) {
+  background: rgba(240, 182, 63, 0.12);
+}
+
+.hero-chip:nth-child(3n) {
+  background: rgba(184, 215, 123, 0.16);
+}
+
+.brand-note {
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255, 252, 246, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+}
+
+.brand-note-label,
+.rail-eyebrow,
+.hero-notice-label,
+.metric-label,
+.module-index,
+.role-toggle-state {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-note strong {
+  font-size: 22px;
+}
+
+.brand-note p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rail-card {
+  padding: 20px 20px 18px;
+  background: linear-gradient(180deg, rgba(255, 253, 246, 0.97) 0%, rgba(253, 243, 214, 0.97) 100%);
+}
+
+.rail-card-highlight {
+  display: grid;
+  gap: 12px;
+}
+
+.rail-card-highlight strong {
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+.rail-card-highlight p,
+.rail-card-soft li {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.rail-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-tile {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(234, 177, 55, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 249, 232, 0.98) 0%, rgba(252, 240, 208, 0.98) 100%);
+}
+
+.stat-tile span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-tile strong {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.shell-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.workbench-stage {
+  display: grid;
+}
+
+.role-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 178, 78, 0.22);
+  background: rgba(255, 250, 236, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.role-switcher-shell {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  min-width: 420px;
+}
+
+.role-switcher-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a701e;
+}
+
+.role-tab {
+  min-height: 68px;
+  min-width: 200px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(235, 188, 87, 0.12);
+  background: linear-gradient(180deg, rgba(255, 248, 223, 0.92) 0%, rgba(255, 243, 204, 0.96) 100%);
+  box-shadow: none;
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  align-content: center;
+  text-align: left;
+  color: #715731;
+  position: relative;
+}
+
+.role-tab:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background: rgba(255, 244, 214, 0.78);
+}
+
+.role-tab-active {
+  background: linear-gradient(135deg, rgba(248, 205, 101, 0.98) 0%, rgba(240, 173, 47, 0.98) 100%);
+  color: #35230f;
+  border-color: rgba(218, 153, 28, 0.3);
+  box-shadow:
+    0 12px 24px rgba(196, 145, 37, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.role-tab-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.role-tab-state {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(126, 95, 35, 0.78);
+}
+
+.role-tab-active .role-tab-state {
+  color: rgba(67, 44, 10, 0.86);
+}
+
+.role-tab-subtitle {
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.workbench-stage .role-workbench {
+  display: grid;
+}
+
+.tianya-app-shell .workspace-shell {
+  min-height: auto;
+}
+
+.tianya-app-shell .hero.console-hero {
+  display: none;
+}
+
+.tianya-app-shell .workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tianya-app-shell .panel {
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.98) 0%, rgba(251, 240, 208, 0.98) 100%);
+}
+
+.tianya-app-shell .panel::before,
+.tianya-app-shell .brand-poster::before,
+.rail-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0, rgba(240, 182, 63, 0.86) 24%, transparent 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tianya-app-shell .panel::after,
+.brand-poster::after,
+.rail-card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  pointer-events: none;
+}
+
+.tianya-app-shell .module-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 618px;
+  max-height: 618px;
+}
+
+.tianya-app-shell .module-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tianya-app-shell .module-header h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.04;
+}
+
+.tianya-app-shell .module-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.tianya-app-shell .module-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 26px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(240, 182, 63, 0.12);
+  border: 1px solid rgba(234, 177, 55, 0.24);
+  color: #9f6710;
+}
+
+.tianya-app-shell .module-scroll {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 6px;
+  padding-top: 4px;
+}
+
+.tianya-app-shell .module-scroll::-webkit-scrollbar,
+.tianya-app-shell .spec-preview::-webkit-scrollbar,
+.tianya-app-shell .field-editor-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.tianya-app-shell .module-scroll::-webkit-scrollbar-thumb,
+.tianya-app-shell .spec-preview::-webkit-scrollbar-thumb,
+.tianya-app-shell .field-editor-list::-webkit-scrollbar-thumb {
+  background: #ddcca7;
+  border-radius: 999px;
+}
+
+.tianya-app-shell .stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.tianya-app-shell label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  color: #5c4a2f;
+}
+
+.tianya-app-shell input,
+.tianya-app-shell textarea,
+.tianya-app-shell select,
+.tianya-app-shell button {
+  font: inherit;
+}
+
+.tianya-app-shell input,
+.tianya-app-shell textarea,
+.tianya-app-shell select {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(206, 165, 72, 0.2);
+  background: rgba(255, 252, 246, 0.98);
+  color: var(--text);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.tianya-app-shell input::placeholder,
+.tianya-app-shell textarea::placeholder {
+  color: #baa278;
+}
+
+.tianya-app-shell input:focus,
+.tianya-app-shell textarea:focus,
+.tianya-app-shell select:focus {
+  outline: none;
+  border-color: rgba(216, 141, 18, 0.5);
+  box-shadow: 0 0 0 4px rgba(240, 182, 63, 0.12);
+}
+
+.tianya-app-shell button {
+  border: 0;
+  border-radius: 999px;
+  min-height: 46px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #f4c457 0%, #e39a21 100%);
+  color: #2f200d;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 14px 28px rgba(196, 145, 37, 0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.tianya-app-shell button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(196, 145, 37, 0.2);
+}
+
+.tianya-app-shell button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.tianya-app-shell button.secondary {
+  background: rgba(255, 251, 241, 0.96);
+  color: #6f5731;
+  border: 1px solid rgba(185, 147, 63, 0.16);
+  box-shadow: none;
+}
+
+.tianya-app-shell button.warn {
+  background: linear-gradient(135deg, #df7d36 0%, #c56126 100%);
+  color: #fff8ef;
+}
+
+.tianya-app-shell .small-btn {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.tianya-app-shell .soft-pill {
+  background: rgba(255, 245, 219, 0.88);
+}
+
+.tianya-app-shell .muted {
+  color: var(--muted);
+}
+
+.tianya-app-shell .code {
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 12px;
+  padding: 4px 8px;
+  background: rgba(236, 216, 178, 0.42);
+  border-radius: 10px;
+  color: #6e5630;
+}
+
+.tianya-app-shell .list {
+  display: grid;
+  gap: 10px;
+}
+
+.tianya-app-shell .item {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(185, 147, 63, 0.14);
+  background: linear-gradient(180deg, rgba(255, 252, 247, 0.98) 0%, rgba(251, 239, 209, 0.98) 100%);
+}
+
+.tianya-app-shell .space-between {
+  justify-content: space-between;
+}
+
+.tianya-app-shell pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  background: rgba(255, 249, 235, 0.96);
+  border: 1px solid rgba(185, 147, 63, 0.14);
+  padding: 14px;
+  border-radius: 18px;
+  color: #5a4524;
+}
+
+.tianya-app-shell .spec-preview {
+  max-height: 320px;
+}
+
+.tianya-app-shell .compact-preview {
+  max-height: 220px;
+}
+
+.tianya-app-shell .tip-box,
+.tianya-app-shell .summary-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(251, 240, 209, 0.98) 100%);
+  border: 1px solid rgba(234, 177, 55, 0.16);
+  border-radius: 18px;
+}
+
+.tianya-app-shell .upload-status-idle {
+  background: linear-gradient(180deg, rgba(255, 249, 232, 0.9) 0%, rgba(255, 245, 214, 0.82) 100%);
+  border-color: rgba(240, 188, 77, 0.24);
+}
+
+.tianya-app-shell .upload-status-success {
+  background: linear-gradient(180deg, rgba(241, 255, 238, 0.96) 0%, rgba(227, 248, 220, 0.88) 100%);
+  border-color: rgba(120, 178, 90, 0.28);
+}
+
+.tianya-app-shell .upload-status-warning {
+  background: linear-gradient(180deg, rgba(255, 247, 229, 0.96) 0%, rgba(255, 239, 206, 0.88) 100%);
+  border-color: rgba(225, 159, 57, 0.28);
+}
+
+.tianya-app-shell .plain-steps {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.tianya-app-shell .session-list,
+.tianya-app-shell .profile-list,
+.tianya-app-shell .run-list {
+  max-height: 260px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.tianya-app-shell .field-editor-list {
+  display: grid;
+  gap: 10px;
+  max-height: 260px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.tianya-app-shell .field-editor-item,
+.tianya-app-shell .editor-block {
+  display: grid;
+  gap: 10px;
+}
+
+.tianya-app-shell .field-editor-item {
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(185, 147, 63, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.98) 0%, rgba(252, 241, 213, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.tianya-app-shell .field-form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tianya-app-shell .field-form-grid label {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(185, 147, 63, 0.12);
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.98) 0%, rgba(252, 243, 220, 0.98) 100%);
+}
+
+.tianya-app-shell .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tianya-app-shell .checkbox-row input {
+  width: auto;
+}
+
+.tianya-app-shell .inline-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tianya-app-shell .inline-file input[type="file"] {
+  display: none;
+}
+
+.tianya-app-shell .pseudo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.tianya-app-shell .pseudo-button.secondary {
+  min-width: 220px;
+  background: linear-gradient(135deg, rgba(255, 241, 204, 0.88) 0%, rgba(247, 217, 143, 0.96) 100%);
+  color: #6b511f;
+  border: 1px solid rgba(216, 141, 18, 0.28);
+  box-shadow: 0 10px 24px rgba(196, 145, 37, 0.1);
+  font-weight: 700;
+}
+
+.tianya-app-shell .upload-trigger {
+  width: fit-content;
+}
+
+.tianya-app-shell .editor-block {
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(185, 147, 63, 0.12);
+  background: linear-gradient(180deg, rgba(255, 251, 242, 0.96) 0%, rgba(249, 237, 205, 0.96) 100%);
+}
+
+.tianya-app-shell .selectable-item {
+  cursor: pointer;
+}
+
+.tianya-app-shell .selected-item {
+  border-color: rgba(234, 177, 55, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 182, 63, 0.16),
+    0 0 0 1px rgba(216, 141, 18, 0.08);
+}
+
+.tianya-app-shell .floating-toast {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 50;
+  min-width: 280px;
+  max-width: 420px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(187, 143, 52, 0.22);
+  box-shadow: 0 20px 60px rgba(124, 93, 35, 0.16);
+  backdrop-filter: blur(14px);
+  color: #5b3b0d;
+  font-weight: 600;
+}
+
+.tianya-app-shell .floating-toast-success {
+  background: rgba(255, 249, 223, 0.96);
+}
+
+.tianya-app-shell .floating-toast-error {
+  background: rgba(255, 238, 228, 0.96);
+  border-color: rgba(204, 101, 43, 0.24);
+  color: #8c3a15;
+}
+
+.tianya-app-shell .floating-toast-info {
+  background: rgba(252, 245, 220, 0.95);
+}
+
+@media (max-width: 1180px) {
+  .tianya-app-shell .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-role-strip {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .role-switcher-shell {
+    justify-items: start;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .tianya-stage {
+    width: min(100%, calc(100vw - 18px));
+    padding: 18px 0 42px;
+    gap: 16px;
+  }
+
+  .brand-poster,
+  .tianya-app-shell .panel,
+  .rail-card {
+    border-radius: 24px;
+  }
+
+  .brand-poster {
+    min-height: auto;
+    padding: 24px 20px 22px;
+  }
+
+  .brand-poster h1 {
+    font-size: 38px;
+  }
+
+  .rail-card,
+  .tianya-app-shell .panel {
+    padding: 18px;
+  }
+
+  .role-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-radius: 20px;
+  }
+
+  .role-tab {
+    min-width: 0;
+    border-radius: 16px;
+    min-height: 0;
+  }
+
+  .brand-mark-word {
+    font-size: 34px;
+  }
+
+  .brand-role-strip {
+    padding: 16px;
+  }
+
+  .whistle-guide-card {
+    padding: 16px;
+  }
+
+  .tianya-app-shell .module-card {
+    min-height: auto;
+    max-height: none;
+  }
+
+  .tianya-app-shell .module-scroll,
+  .tianya-app-shell .session-list,
+  .tianya-app-shell .profile-list,
+  .tianya-app-shell .run-list,
+  .tianya-app-shell .field-editor-list,
+  .tianya-app-shell .compact-preview {
+    max-height: none;
+  }
+
+  .tianya-app-shell .field-form-grid,
+  .rail-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

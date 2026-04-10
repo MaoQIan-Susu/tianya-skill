@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "site": {
+    "siteKey": "tax_example_gov_cn_tax_cert_apply",
+    "siteName": "示例电子税务局",
+    "hostname": "tax.example.gov.cn",
+    "startUrl": "http://localhost:3000/demo-site",
+    "matterName": "纳税证明申请"
+  },
+  "steps": [
+    {
+      "stepId": "step_1",
+      "title": "打开申请首页",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "actionType": "navigate",
+      "riskLevel": "low"
+    },
+    {
+      "stepId": "step_2",
+      "title": "填写申请人姓名",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "actionType": "fill",
+      "targetFieldKey": "applicant_name",
+      "locator": {
+        "strategy": "css",
+        "value": "#applicantName"
+      },
+      "riskLevel": "low"
+    },
+    {
+      "stepId": "step_3",
+      "title": "填写身份证号",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "actionType": "fill",
+      "targetFieldKey": "id_number",
+      "locator": {
+        "strategy": "css",
+        "value": "#idNumber"
+      },
+      "riskLevel": "low"
+    },
+    {
+      "stepId": "step_4",
+      "title": "上传身份证扫描件",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "actionType": "upload",
+      "targetFieldKey": "id_card_scan",
+      "locator": {
+        "strategy": "css",
+        "value": "input[type='file'][name='idCardScan']"
+      },
+      "riskLevel": "low"
+    },
+    {
+      "stepId": "step_5",
+      "title": "最终提交前人工确认",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "actionType": "pause_manual",
+      "notes": "最终声明与提交必须由人工确认",
+      "riskLevel": "manual_required"
+    }
+  ],
+  "fields": [
+    {
+      "fieldKey": "applicant_name",
+      "label": "申请人姓名",
+      "valueType": "text",
+      "required": true,
+      "aliases": [
+        "姓名",
+        "纳税人姓名"
+      ],
+      "locatorCandidates": [
+        {
+          "strategy": "css",
+          "value": "#applicantName"
+        }
+      ],
+      "validationRules": [
+        {
+          "kind": "required",
+          "message": "申请人姓名不能为空"
+        }
+      ],
+      "sourceHints": [
+        "用户直接输入",
+        "身份证件文本"
+      ],
+      "manualReviewRequired": false
+    },
+    {
+      "fieldKey": "id_number",
+      "label": "身份证号",
+      "valueType": "id_number",
+      "required": true,
+      "aliases": [
+        "证件号码"
+      ],
+      "locatorCandidates": [
+        {
+          "strategy": "css",
+          "value": "#idNumber"
+        }
+      ],
+      "validationRules": [
+        {
+          "kind": "regex",
+          "expression": "^[0-9Xx]{18}$",
+          "message": "身份证号格式不正确"
+        }
+      ],
+      "sourceHints": [
+        "用户输入",
+        "证件抽取"
+      ],
+      "manualReviewRequired": true
+    }
+  ],
+  "attachments": [
+    {
+      "attachmentKey": "id_card_scan",
+      "label": "身份证扫描件",
+      "required": true,
+      "allowedExtensions": [
+        ".pdf",
+        ".jpg",
+        ".jpeg",
+        ".png"
+      ],
+      "maxSizeMb": 10,
+      "locatorCandidates": [
+        {
+          "strategy": "css",
+          "value": "input[type='file'][name='idCardScan']"
+        }
+      ],
+      "manualReviewRequired": true
+    }
+  ],
+  "manualCheckpoints": [
+    {
+      "checkpointId": "submit_review",
+      "title": "最终提交确认",
+      "reason": "法律声明和最终提交禁止自动确认",
+      "stepId": "step_5",
+      "riskLevel": "manual_required"
+    }
+  ],
+  "knownErrors": [
+    {
+      "message": "身份证号格式不正确",
+      "pageUrlPattern": "http://localhost:3000/demo-site",
+      "relatedFieldKey": "id_number"
+    }
+  ]
+}

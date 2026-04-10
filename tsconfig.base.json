@@ -1,0 +1,34 @@
+﻿{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@tianya-skill/shared": [
+        "packages/shared/src"
+      ],
+      "@tianya-skill/storage": [
+        "packages/storage/src"
+      ],
+      "@tianya-skill/agent": [
+        "packages/agent/src"
+      ],
+      "@tianya-skill/skill-engine": [
+        "packages/skill-engine/src"
+      ],
+      "@tianya-skill/automation": [
+        "packages/automation/src"
+      ],
+      "@tianya-skill/playwright-runner": [
+        "packages/playwright-runner/src"
+      ]
+    }
+  }
+}

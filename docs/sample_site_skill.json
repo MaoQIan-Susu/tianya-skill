@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "siteId": "demo_gov_site_enterprise_filing",
+    "siteName": "Demo Government Filing Portal",
+    "workflowName": "Enterprise Basic Filing",
+    "version": "1.0.0",
+    "description": "Demo workflow for local development and execution replay."
+  },
+  "prerequisites": {
+    "loginRequired": true,
+    "manualLoginAllowed": true,
+    "protectedCheckpoints": [
+      "captcha",
+      "sms_verification",
+      "legal_confirmation",
+      "final_submit_confirmation"
+    ]
+  },
+  "stepGraph": [
+    {
+      "stepId": "basic_info",
+      "title": "Basic Information",
+      "actions": [
+        {
+          "action": "fill",
+          "fieldKey": "applicant.company_name",
+          "locatorCandidates": [
+            "input[name='companyName']",
+            "[data-testid='company-name']",
+            "label:has-text('Company Name') + input"
+          ]
+        },
+        {
+          "action": "fill",
+          "fieldKey": "applicant.credit_code",
+          "locatorCandidates": [
+            "input[name='creditCode']",
+            "[data-testid='credit-code']"
+          ]
+        },
+        {
+          "action": "fill",
+          "fieldKey": "applicant.legal_representative",
+          "locatorCandidates": [
+            "input[name='legalRepresentative']"
+          ]
+        },
+        {
+          "action": "click",
+          "locatorCandidates": [
+            "button:has-text('Next')",
+            "[data-testid='next-basic']"
+          ]
+        }
+      ]
+    },
+    {
+      "stepId": "contact_info",
+      "title": "Contact Information",
+      "actions": [
+        {
+          "action": "fill",
+          "fieldKey": "contact.name",
+          "locatorCandidates": [
+            "input[name='contactName']"
+          ]
+        },
+        {
+          "action": "fill",
+          "fieldKey": "contact.phone",
+          "locatorCandidates": [
+            "input[name='contactPhone']"
+          ]
+        },
+        {
+          "action": "click",
+          "locatorCandidates": [
+            "button:has-text('Next')"
+          ]
+        }
+      ]
+    },
+    {
+      "stepId": "attachments",
+      "title": "Attachments",
+      "actions": [
+        {
+          "action": "upload",
+          "attachmentKey": "business_license",
+          "locatorCandidates": [
+            "input[type='file'][name='businessLicense']"
+          ]
+        },
+        {
+          "action": "upload",
+          "attachmentKey": "commitment_letter",
+          "locatorCandidates": [
+            "input[type='file'][name='commitmentLetter']"
+          ]
+        },
+        {
+          "action": "click",
+          "locatorCandidates": [
+            "button:has-text('Next')"
+          ]
+        }
+      ]
+    },
+    {
+      "stepId": "review",
+      "title": "Review and Confirm",
+      "actions": [
+        {
+          "action": "checkpoint",
+          "checkpointType": "legal_confirmation",
+          "message": "User must confirm all declarations before continuing."
+        },
+        {
+          "action": "checkpoint",
+          "checkpointType": "final_submit_confirmation",
+          "message": "User must explicitly confirm final submission."
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "fieldKey": "applicant.company_name",
+      "label": "Company Name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "fieldKey": "applicant.credit_code",
+      "label": "Unified Social Credit Code",
+      "type": "text",
+      "required": true,
+      "validation": {
+        "minLength": 18,
+        "maxLength": 18
+      }
+    },
+    {
+      "fieldKey": "applicant.legal_representative",
+      "label": "Legal Representative",
+      "type": "text",
+      "required": true
+    },
+    {
+      "fieldKey": "contact.name",
+      "label": "Contact Name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "fieldKey": "contact.phone",
+      "label": "Contact Phone",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "attachments": [
+    {
+      "attachmentKey": "business_license",
+      "label": "Business License",
+      "required": true,
+      "acceptedTypes": ["pdf", "jpg", "jpeg", "png"]
+    },
+    {
+      "attachmentKey": "commitment_letter",
+      "label": "Commitment Letter",
+      "required": true,
+      "acceptedTypes": ["pdf"]
+    }
+  ]
+}
